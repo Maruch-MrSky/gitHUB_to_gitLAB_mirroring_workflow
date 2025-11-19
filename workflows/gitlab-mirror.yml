@@ -1,0 +1,50 @@
+### first comment is in CZECH
+### second comment is in ENGLISH
+### po instrukcich v README, pokracuj editaci kodu nize
+### after following README, continue by editting code below
+
+name: Gitlab Mirror
+
+on:
+  push:
+    branches:
+### zkonroluj, zda sedi hlavni vetev projektu z gitHUBu
+### check, if the main branch of your gitHUB project matches
+### vyber main/master nebo pridej vlastni vetev
+### choose main/master or add your own branch
+      - main
+    #  - master
+  workflow_dispatch:
+
+jobs:
+  push-to-gitlab:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout GitHub repo
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0 # fetch commit history
+
+      - name: Set up Git
+        run: | # phantom github user to run your action
+          git config --global user.name "github-actions"
+          git config --global user.email "actions@github.com"
+
+      - name: Add GitLab remote
+### prepis nazev tveho gitHUB secret a cestu k tvemu projektu na gitLABu (funguje i pro private projekty)
+### change your gitHUB secret name and path to your gitLAB project (works for private projects too)
+        run: | 
+          git remote add gitlab https://oauth2:${{ secrets.YOUR_GITHUB_SECRET_NAME }}@gitlab.com/your_user_name/your_repository.git
+###                                      zmen/change:      YOUR_GITHUB_SECRET_NAME               your_user_name/your_repositary.git
+###                                                                           staci zkopirovat HTTPS clone a odebrat "https://"
+###                                                                           just copy HTTPS clone and remove "https://"
+
+
+### vyber si hlavni vetev gitLABu (zakomentovat jde pouze spodni "git push.." takze pokud chces master:master radky prohod)
+### choose your gitLAB main branch (you can comment only the bottom "git push.." so if you want master:master just swap the lines)
+      - name: Push to GitLab
+        run: | # commits to gitLAB *main* branch or(:) create *main* branch if one doesnt exist
+          git push gitlab main:main --force
+        #  git push gitlab master:master --force
+
+### okay thats all, have fun commiting (^-^)/
