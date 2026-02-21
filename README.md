@@ -7,7 +7,7 @@
 ## 2. vygeneruj gitLAB Access Token
 - gitLAB projekt -> Project Settings -> Access tokens -> Add New Token
    - Expiration date (alespoň do konce semestru)
-   - Select a role (Developer nebo vyšší)
+   - Select a role (Maintainer)
    - Select scopes (nejlépe všechno nebo alespoň: _api, write_repository, write_registry_)
    - Create project access token
 - zkopíruj si svůj nový Access Token
@@ -25,6 +25,8 @@
 - uprav tento soubor podle komentářů v kódu
 - commitni a koukni na gitHUB commit (měla by u něj být zelená fajfka) a pak na gitLAB
 
+### Chyby u mirroringu..
+- "branch is protected" : GitLab Project -> Settings -> Repository -> Protected branches -> unprotect, nebo povol force push
 
 # __________________________________________________
 
@@ -36,7 +38,7 @@
 ## 2. generate gitLAB Access Token
 - gitLAB projekt -> Project Settings -> Access tokens -> Add New Token
    - Expiration date (at least until the end of the semester)
-   - Select a role (Developer or higher)
+   - Select a role (Maintainer)
    - Select scopes (preferably all scopes or at least: _api, write_repository, write_registry_)
    - Create project access token
 - copy your new Access Token
@@ -53,6 +55,9 @@
     - (if you commit via IDE, create a new file "gitlab-mirror.yml" in the workflows folder in the IDE and copy the content of this file into it)
 - modify this file according to the comments in the code
 - commit and check gitHUB commit (there should be a green checkmark) and gitLAB for new commit
+
+### Trouble shooting mirriring..
+- "branch is protected" : GitLab Project -> Settings -> Repository -> Protected branches -> unprotect, or allow for force push
 
 # __________________________________________________
 
